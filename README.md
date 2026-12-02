@@ -1,6 +1,6 @@
 # lrfmt
 
-Catch file-format mismatches in long-read genomics *before* they break an analysis.
+Catch file-format mismatches in long-read genomics before they break an analysis.
 
 Long-read pipelines chain many tools (aligners, phasers, SV callers, methylation and ecDNA tools), and each one writes its outputs a little differently: a different reference build, `chr1` vs `1`, breakends vs symbolic SVs, a BAM tag stored with an unexpected type. These mismatches rarely raise an error where they happen; they surface hours later as a crashed job or, worse, as silently wrong results. `lrfmt` reads file headers, finds those mismatches across a set of files, and writes a script that fixes them with existing tools.
 
